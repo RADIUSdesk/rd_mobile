@@ -38,7 +38,7 @@ Ext.define('RdMobile.view.aps.vcApProfileAddEditAp', {
             	    store.reload();        
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{
@@ -174,9 +174,9 @@ Ext.define('RdMobile.view.aps.vcApProfileAddEditAp', {
 		            return true;				       
 		    	}		  		
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});         
 	},
 	loadBasicSettings: function(form){
@@ -192,9 +192,9 @@ Ext.define('RdMobile.view.aps.vcApProfileAddEditAp', {
 						 me.getView().setValues(jsonData.data);       
 					}		  		
 			  	},
-			  	failure: function() {
-					console.log('in failure');
-			  	}
+			  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 			});             
         }  
     },

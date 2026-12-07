@@ -26,7 +26,7 @@ Ext.define('RdMobile.view.devices.vcDeviceAdd', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

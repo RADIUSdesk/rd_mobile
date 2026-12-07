@@ -22,9 +22,9 @@ Ext.define('RdMobile.view.aps.vcApEditGeneral', {
 				    me.getView().setValues(jsonData.data);    
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});  
     },
     onSubmit : function(btn){   
@@ -40,7 +40,7 @@ Ext.define('RdMobile.view.aps.vcApEditGeneral', {
             		store.reload();    
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{

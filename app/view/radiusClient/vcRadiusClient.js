@@ -26,7 +26,8 @@ Ext.define('RdMobile.view.radiusClient.vcRadiusClient', {
 		            btn.up('formpanel').down('#cntReply').setData(action.data);
 		        },
 		        failure: function(form,action){
-		            me.getPnlRadiusReply().setMasked(false);
+		            btn.up('formpanel').setMasked(false);
+		            RdMobile.util.Errors.formFailure(form, action, 'Request failed');
 		        }
             });     	   	
     	}    	

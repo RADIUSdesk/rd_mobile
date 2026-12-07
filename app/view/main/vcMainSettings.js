@@ -20,8 +20,7 @@ Ext.define('RdMobile.view.main.vcMainSettings', {
             	    form.close();
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}
@@ -41,9 +40,9 @@ Ext.define('RdMobile.view.main.vcMainSettings', {
 		            }    
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     },
     onCmbCloudsChange: function(cmb,value){

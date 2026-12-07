@@ -25,8 +25,7 @@ Ext.define('RdMobile.view.profiles.vcProfileEditSimple', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}
@@ -44,9 +43,9 @@ Ext.define('RdMobile.view.profiles.vcProfileEditSimple', {
 				    me.getView().setValues(jsonData.data);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     }
 });

@@ -23,6 +23,7 @@ Ext.define('RdMobile.view.permanentUsers.vcPermanentUserEmail', {
 		        },
 		        failure: function(form,action){
 		            btn.up('formpanel').setMasked(false);
+		            RdMobile.util.Errors.formFailure(form, action, 'Could not send');
 		        }
             });     	   	
     	}

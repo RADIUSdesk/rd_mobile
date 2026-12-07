@@ -139,10 +139,12 @@ Ext.define('RdMobile.view.meshes.vcNodes', {
 				    method: 'POST',          
 				    jsonData: [{'id': me.sel.get('id')}],
 				    success: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getAsMenu().hide();
 				    },                                    
 				    failure: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getAsMenu().hide();
 				    }
@@ -189,10 +191,12 @@ Ext.define('RdMobile.view.meshes.vcNodes', {
                     method: 'POST',          
                     jsonData: {nodes: list, mesh_id: me.sel.get('mesh_id')},
                     success: function(batch,options){
+                        RdMobile.util.Errors.ajaxFailed(batch, 'Could not restart');
                         me.reload(); //Reload from server
 				        me.getAsMenu().hide();
                     },                                    
                     failure: function(batch,options){
+                        RdMobile.util.Errors.ajaxFailed(batch, 'Could not restart');
                         me.reload(); //Reload from server
 				        me.getAsMenu().hide();
                     }

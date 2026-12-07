@@ -27,8 +27,7 @@ Ext.define('RdMobile.view.realms.vcRealmEditLogo', {
 		            }         
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}
@@ -50,9 +49,9 @@ Ext.define('RdMobile.view.realms.vcRealmEditLogo', {
                     p_img.setData({image:img_url});      
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     }
 });

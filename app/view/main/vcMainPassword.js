@@ -32,8 +32,7 @@ Ext.define('RdMobile.view.main.vcMainPassword', {
     				}   
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

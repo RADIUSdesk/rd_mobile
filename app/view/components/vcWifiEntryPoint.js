@@ -39,7 +39,7 @@ Ext.define('RdMobile.view.components.vcWifiEntryPoint', {
             	    store.reload();        
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{

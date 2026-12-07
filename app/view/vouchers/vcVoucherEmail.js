@@ -22,7 +22,8 @@ Ext.define('RdMobile.view.vouchers.vcVoucherEmail', {
 		           
 		        },
 		        failure: function(form,action){
-		            me.getPnlRadiusReply().setMasked(false);
+		            btn.up('formpanel').setMasked(false);
+		            RdMobile.util.Errors.formFailure(form, action, 'Could not send');
 		        }
             });     	   	
     	}

@@ -21,8 +21,7 @@ Ext.define('RdMobile.view.profileComponents.vcProfileComponentAdd', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

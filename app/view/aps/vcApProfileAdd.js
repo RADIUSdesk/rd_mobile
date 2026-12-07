@@ -21,7 +21,7 @@ Ext.define('RdMobile.view.aps.vcApProfileAdd', {
             	    store.reload();        
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{
