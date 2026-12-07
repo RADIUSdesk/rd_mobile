@@ -59,7 +59,7 @@ Ext.define('RdMobile.view.main.pnlMain', {
 				items	: [
 					{
 						xtype	: 'image',
-						src		: 'resources/images/logo.png',
+						src		: 'resources/images/logo.svg',
 						height	: 32,
 						width	: 32
 					},

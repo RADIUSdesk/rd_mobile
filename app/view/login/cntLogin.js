@@ -28,7 +28,7 @@ Ext.define('RdMobile.view.login.cntLogin', {
                 {
                     xtype   : 'component',
                     cls     : 'rd-login-brand',
-                    html    : '<img src="resources/images/logo.png" alt="" class="rd-login-logo">' +
+                    html    : '<img src="resources/images/logo.svg" alt="" class="rd-login-logo">' +
                               '<div class="rd-login-title">RADIUSdesk</div>' +
                               '<div class="rd-login-sub">Sign in to manage your network</div>'
                 },
