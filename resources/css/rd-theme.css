@@ -274,3 +274,12 @@ body, .x-body, .x-component, .x-button, .x-input-el, .x-gridcell, .x-gridcolumn,
 .x-floated > .x-dock > .x-panelheader .x-tool .x-icon-el { color:var(--rd-fg-2) !important; }
 .x-floated > .x-panelheader .x-paneltitle .x-icon-el,
 .x-floated > .x-dock > .x-panelheader .x-paneltitle .x-icon-el { color:var(--rd-accent) !important; }
+
+/* Row states (hover shows on desktop browsers) */
+.x-gridrow.x-hovered, .x-gridrow.x-hovered .x-cells-el, .x-listitem.x-hovered,
+.x-gridrow.x-pressed, .x-gridrow.x-pressed .x-cells-el, .x-listitem.x-pressed { background-color:var(--rd-surface-2) !important; }
+.x-gridrow.x-selected .x-cells-el, .x-gridrow.x-selected .x-gridcell { background-color:var(--rd-accent-soft) !important; }
+
+/* Validation messages and toasts */
+.x-field.x-invalid .x-error-el, .x-field .x-error-el .x-error-message { color:var(--rd-bad) !important; }
+.x-toast { border-radius:var(--rd-r-md); box-shadow:var(--rd-shadow); }
