@@ -33,6 +33,17 @@ SPDX-License-Identifier: GPL-3.0-or-later
 	<meta name="theme-color" content="#ffffff">
 
 	<title>RADIUSdesk Mobile</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+	<script>
+	  // Apply the saved light/dark choice before first paint (see RdMobile.util.Theme).
+	  (function () {
+	    var m = null;
+	    try { m = localStorage.getItem('rd-theme'); } catch (e) {}
+	    var dark = m === 'dark' || ((!m || m === 'system') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+	    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+	  })();
+	</script>
 	<script src="pwa_app.js"></script>
 
     <!-- The line below must be kept intact for Sencha Cmd to build your application -->
@@ -59,6 +70,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <style>
 
 
+html[data-theme="dark"], html[data-theme="dark"] body { background:#0b1220; }
+
 #target {
     transition: opacity 1s;
 }
@@ -72,7 +85,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 }
 
 .spinner > div {
-  background-color: #1861b5;
+  background-color: #006ff2;
   height: 100%;
   width: 6px;
   display: inline-block;
@@ -111,7 +124,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
   20% { transform: scaleY(1.0) }
 }
 .loading-indicator {
-	color: #1861b5;
+	color: #006ff2;
 	text-align: center;
 	font-size: 34px;
     font-stretch: ultra-expanded;

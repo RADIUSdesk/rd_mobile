@@ -18,6 +18,9 @@ Ext.define('RdMobile.view.viewport.vcViewport', {
         '#btnLogout' : {
         	tap	: 'onBtnLogoutTap'
         },
+        '#btnAppearance' : {
+        	tap	: 'onBtnAppearanceTap'
+        },
         '#cmbMainCloud' : {
         	change	: 'onCloudChange'
         }
@@ -66,6 +69,11 @@ Ext.define('RdMobile.view.viewport.vcViewport', {
       	}
     }, 
     
+    onBtnAppearanceTap: function(btn) {
+    	var mode = RdMobile.util.Theme.cycleMode();
+    	btn.setText(RdMobile.util.Theme.getLabel(mode));
+    },
+
     onLogin: function(session) {    	
         this.initiateSession(session);
     },

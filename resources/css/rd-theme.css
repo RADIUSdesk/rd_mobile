@@ -1,0 +1,119 @@
+/*
+ * SPDX-FileCopyrightText: 2023 Dirk van der Walt <dirkvanderwalt@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * RADIUSdesk Mobile skin, layered on top of the Ext JS Material theme.
+ *
+ * Tokens follow the RADIUSdesk Next Gen look: light and dark palettes as CSS
+ * variables, one accent (the logo blue), the logo green for success, Inter for UI.
+ * The Material theme's own colours are switched at runtime by RdMobile.util.Theme;
+ * this file covers the app's own classes from Application.scss and the views.
+ * Rebrand = change --rd-accent (and RdMobile.util.Theme.brand).
+ */
+:root {
+  --rd-bg:#f4f7fc; --rd-surface:#ffffff; --rd-surface-2:#eef3fa;
+  --rd-line:#dfe6f0; --rd-line-strong:#c7d2e1;
+  --rd-fg:#111a2e; --rd-fg-2:#46536b; --rd-fg-3:#7a869c;
+  --rd-accent:#006ff2; --rd-accent-fg:#ffffff; --rd-accent-soft:#e3eefe; --rd-accent-ink:#0052b4;
+  --rd-brand-green:#7fd858;
+  --rd-ok:#1f8a4c; --rd-ok-soft:#e1f4e8;
+  --rd-warn:#b56a00; --rd-warn-soft:#fdf0d9;
+  --rd-bad:#c2352b; --rd-bad-soft:#fbe5e2;
+  --rd-idle:#7a8a8b; --rd-idle-soft:#eceff0;
+  --rd-shadow:0 1px 2px rgba(17,26,46,.06),0 8px 24px rgba(17,26,46,.08);
+  --rd-f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --rd-f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --rd-r-sm:6px; --rd-r-md:10px; --rd-r-lg:16px;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --rd-bg:#0b1220; --rd-surface:#111a2c; --rd-surface-2:#172338;
+  --rd-line:#22304a; --rd-line-strong:#2f4060;
+  --rd-fg:#e4eaf5; --rd-fg-2:#a5b2c8; --rd-fg-3:#73819a;
+  --rd-accent:#4d9bff; --rd-accent-fg:#04132b; --rd-accent-soft:#132a4d; --rd-accent-ink:#9cc6ff;
+  --rd-brand-green:#8fe06a;
+  --rd-ok:#4cc27e; --rd-ok-soft:#133022;
+  --rd-warn:#e3a33c; --rd-warn-soft:#33260f;
+  --rd-bad:#ef6b5f; --rd-bad-soft:#3a1916;
+  --rd-idle:#8a9c9e; --rd-idle-soft:#1d2a2a;
+  --rd-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+html, body { background:var(--rd-bg); }
+body, .x-body, .x-component, .x-button, .x-input-el, .x-gridcell, .x-gridcolumn,
+.x-tab, .x-boundlist, .x-tip, .x-menuitem, .x-label, .x-toolbar, .x-panelheader {
+  font-family:var(--rd-f-ui) !important;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible { outline:2px solid var(--rd-accent); outline-offset:2px; }
+
+/* Material buttons: softer corners, no shouting caps */
+.x-button { border-radius:var(--rd-r-sm); }
+.x-button .x-text-el { text-transform:none; letter-spacing:0; font-weight:600; }
+.x-button.x-round { border-radius:999px; }
+
+/* Top toolbars and tab bar: flat surfaces with a hairline */
+.x-toolbar { background-color:var(--rd-surface); border-bottom:1px solid var(--rd-line); box-shadow:none; }
+.x-tabbar { background-color:var(--rd-surface); border-top:1px solid var(--rd-line); box-shadow:none; }
+.x-tabbar .x-tab { color:var(--rd-fg-3); }
+.x-tabbar .x-tab.x-active { color:var(--rd-accent); }
+.x-tabbar .x-tab .x-text-el { text-transform:none; font-weight:600; letter-spacing:0; }
+
+/* ---------- Shared classes from Application.scss ---------- */
+
+/* Section headings: was green text with a thick 5px grey bar */
+.detail-section, .form-section {
+  font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--rd-fg-3); border-bottom:1px solid var(--rd-line);
+  padding:16px 4px 6px; text-align:left;
+}
+
+/* Label / value pairs in detail panels */
+.item-lbl  { color:var(--rd-fg-3); font-size:12px; text-align:right; }
+.item-value { color:var(--rd-fg); font-weight:500; }
+.item-main { color:var(--rd-fg); font-weight:600; font-size:16px; text-align:center; }
+
+/* Template list items */
+.grid-tpl-item, .grid-widgetcell-rd {
+  border:1px solid var(--rd-line); border-radius:var(--rd-r-md);
+  background:var(--rd-surface); color:var(--rd-fg); padding:8px 10px; margin:4px 2px;
+}
+.gridMain { color:var(--rd-fg); font-size:16px; font-weight:600; }
+.grpInfo  { color:var(--rd-fg-3); font-size:12px; font-style:normal; font-weight:400; }
+.grpNever { color:var(--rd-accent); }
+.grpUp    { color:var(--rd-ok); }
+.grpDown  { color:var(--rd-bad); }
+
+/* Status colours */
+.clr-grey      { color:var(--rd-fg-3); }
+.clr-grey-dark { color:var(--rd-fg-2); }
+.clr-orange    { color:var(--rd-warn); }
+.clr-green     { color:var(--rd-ok); }
+.clr-red       { color:var(--rd-bad); }
+
+/* Coloured field chips */
+.fieldBlue       { background:var(--rd-accent-soft); color:var(--rd-accent-ink); }
+.fieldTealWhite  { background:#0f766e; color:#fff; }
+.fieldGreyWhite  { background:var(--rd-idle); color:#fff; }
+.fieldGreenWhite { background:var(--rd-ok); color:#fff; }
+
+/* Profile component (WIP schedules) cards */
+.plain-wrap .main { color:var(--rd-fg); border-bottom:1px solid var(--rd-line); font-size:16px; font-weight:600; }
+.plain-wrap .main:hover { background:var(--rd-surface-2); }
+.plain-wrap .sub-reply, .plain-wrap .sub-check {
+  border-radius:var(--rd-r-sm); color:var(--rd-accent-ink); background:var(--rd-surface);
+}
+.plain-wrap .sub-reply { border:1px solid var(--rd-accent); }
+.plain-wrap .sub-check { border:1px solid var(--rd-ok); }
+.plain-wrap .sub-reply:hover, .plain-wrap .sub-check:hover { background:var(--rd-surface-2); }
+.plain-wrap.x-item-selected .main,
+.plain-wrap.x-item-selected .sub-reply,
+.plain-wrap.x-item-selected .sub-check { background:var(--rd-accent-soft); }
+
+/* RADIUS client result boxes */
+.green_round { border:1px solid var(--rd-ok);  background:var(--rd-ok-soft);  border-radius:var(--rd-r-md); }
+.blue_round  { border:1px solid var(--rd-accent); background:var(--rd-accent-soft); border-radius:var(--rd-r-md); }
+.red_round   { border:1px solid var(--rd-bad); background:var(--rd-bad-soft); border-radius:var(--rd-r-md); }

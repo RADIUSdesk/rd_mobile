@@ -18,6 +18,7 @@ Ext.define('RdMobile.Application', {
 		'Ext.chart.axis.Numeric',
 		'Ext.chart.axis.Category',
 		'Ext.chart.series.Bar',
+		'RdMobile.util.Theme',
 		'RdMobile.*'    //Uncomment when building production
     ],
     
@@ -47,6 +48,7 @@ Ext.define('RdMobile.Application', {
 		target.style.opacity = '0';
 		
     	me.addUx();
+    	RdMobile.util.Theme.init();
     	console.log("App Launching");
         Ext.Viewport.getController().onLaunch();
         //Ext.getBody().removeCls('launching');

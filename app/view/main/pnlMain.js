@@ -161,6 +161,12 @@ Ext.define('RdMobile.view.main.pnlMain', {
 					 itemId		: 'btnPassword'
 				 }, 		 
 				{
+					 text		: RdMobile.util.Theme.getLabel(),
+					 iconCls	: 'x-fa fa-adjust',
+					 textAlign  : 'left',
+					 itemId		: 'btnAppearance'
+				 },
+				{
 					 text		: 'Logout',
 					 iconCls	: 'x-fa fa-power-off',
 					 textAlign  : 'left',
@@ -169,7 +175,7 @@ Ext.define('RdMobile.view.main.pnlMain', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '5px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				 },
 				 cloud
