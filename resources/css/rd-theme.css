@@ -162,3 +162,115 @@ body, .x-body, .x-component, .x-button, .x-input-el, .x-gridcell, .x-gridcolumn,
 .rd-login-btn:not(.x-disabled) .x-text-el, .rd-login-btn:not(.x-disabled) .x-icon-el { color:var(--rd-accent-fg) !important; }
 .rd-login-btn .x-text-el { font-size:15px; }
 .rd-login-foot { margin-top:20px; font-size:12px; color:var(--rd-fg-3); text-align:center; }
+
+/* ---------- App shell ---------- */
+.rd-app-logo { flex:none; }
+.rd-app-title, .rd-app-title .x-innerhtml {
+  color:var(--rd-fg); font-weight:600; font-size:16px; letter-spacing:0; text-align:center; line-height:1.2;
+}
+.rd-app-title i { color:var(--rd-accent); }
+.rd-app-cloud { text-align:center; padding-top:2px; }
+.rd-app-cloud .rd-cloud { font-size:12px; color:var(--rd-fg-3); letter-spacing:0; white-space:nowrap; }
+.rd-app-cloud .rd-cloud i { margin-right:4px; }
+.rd-app-cloud .rd-cloud.rd-cloud-warn { color:var(--rd-warn); font-weight:600; }
+.x-tabbar .x-tab .x-icon-el { color:inherit; }
+
+/* Side menu (action sheet) */
+.x-actionsheet { border-right:1px solid var(--rd-line); }
+.x-actionsheet .x-panelheader { background:var(--rd-surface) !important; border-bottom:1px solid var(--rd-line); }
+.x-actionsheet .x-paneltitle .x-text-el {
+  color:var(--rd-fg-3); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+}
+.x-actionsheet .x-button:not(.x-button-action) .x-text-el { color:var(--rd-fg); font-weight:500; }
+.x-actionsheet .x-button:not(.x-button-action) .x-icon-el { color:var(--rd-fg-3); }
+.x-actionsheet .x-button:not(.x-button-action).x-pressing .x-inner-el,
+.x-actionsheet .x-button:not(.x-button-action).x-hovered .x-inner-el { background-color:var(--rd-surface-2); }
+
+/* ---------- Panel UIs from Application.scss: neutral cards ---------- */
+.x-panel-panel-blue, .x-panel-panel-green {
+  background:var(--rd-surface) !important; border-radius:var(--rd-r-md); overflow:hidden;
+  box-shadow:0 0 0 1px var(--rd-line);
+}
+[class*="x-panel-panel-blue-outer-border"], [class*="x-panel-panel-green-outer-border"] { border-color:var(--rd-line) !important; }
+.x-panel-panel-blue-body-el, .x-panel-panel-green-body-el,
+.x-panel-panel-blue > .x-body-wrap-el > .x-body-el, .x-panel-panel-green > .x-body-wrap-el > .x-body-el {
+  background-color:var(--rd-surface) !important; color:var(--rd-fg);
+}
+.x-panelheader-panel-blue, .x-panelheader-panel-green {
+  background-color:var(--rd-surface-2) !important; border-bottom:1px solid var(--rd-line); min-height:40px;
+}
+.x-paneltitle-panel-blue .x-text-el, .x-paneltitle-panel-green .x-text-el {
+  font-size:13px; font-weight:600; letter-spacing:0; text-transform:none;
+}
+.x-paneltitle-panel-blue, .x-paneltitle-panel-blue .x-icon-el, .x-paneltitle-panel-blue .x-text-el { color:var(--rd-accent-ink) !important; }
+.x-paneltitle-panel-green, .x-paneltitle-panel-green .x-icon-el, .x-paneltitle-panel-green .x-text-el { color:var(--rd-fg-2) !important; }
+.x-paneltool-panel-blue .x-icon-el, .x-paneltool-panel-green .x-icon-el { color:var(--rd-fg-3) !important; }
+
+/* ---------- Lists, grids, data views ---------- */
+.two-columns-grid { gap:0 8px; }
+.grid-tpl-item, .grid-widgetcell-rd { box-shadow:none; }
+.fieldOrange { color:var(--rd-warn); }
+.x-listitem .x-innerhtml, .x-gridcell .x-body-el { color:var(--rd-fg); }
+.x-gridgroupheader, .x-listgroupheader, .x-itemheader {
+  background-color:var(--rd-surface-2) !important; color:var(--rd-fg-2); border-color:var(--rd-line) !important;
+}
+.x-gridgroupheader .x-innerhtml, .x-itemheader .x-innerhtml { font-weight:600; }
+.x-listitem, .x-gridrow, .x-dataview-item { border-color:var(--rd-line) !important; }
+.x-gridcolumn, .x-headercontainer { background-color:var(--rd-surface) !important; }
+.x-gridcolumn .x-text-el { color:var(--rd-fg-3); font-weight:600; }
+.x-listitem.x-selected, .x-gridrow.x-selected, .x-dataview-item.x-selected { background-color:var(--rd-accent-soft) !important; }
+
+/* Shared helpers for the views' templates */
+.rd-meta { color:var(--rd-fg-2); text-align:center; font-weight:600; }
+.rd-meta div { color:var(--rd-fg-3); font-weight:500; letter-spacing:.04em; }
+
+/* ---------- Forms ---------- */
+.x-field .x-label-el { color:var(--rd-fg-2); }
+.x-togglefield .x-thumb-wrap-el, .x-sliderfield .x-thumb-el { color:var(--rd-accent); }
+.x-progress { border-radius:var(--rd-r-sm); overflow:hidden; background-color:var(--rd-surface-2); }
+.x-progress .x-progress-bar { border-radius:var(--rd-r-sm); }
+.x-progress .x-progress-text { color:var(--rd-fg); font-weight:600; text-shadow:none; }
+.x-progress .x-progress-bar .x-progress-text { color:#fff; }
+
+/* ---------- Buttons: FAB, confirm, decline ---------- */
+.x-button.x-button-round.x-floated {
+  background-color:var(--rd-accent) !important; border-radius:16px !important;
+  width:56px; height:56px; box-shadow:0 2px 6px rgba(0,0,0,.18), 0 8px 20px rgba(0,111,242,.25);
+}
+.x-button.x-button-round.x-floated .x-icon-el { color:var(--rd-accent-fg) !important; }
+.x-button.x-button-round.x-floated .x-inner-el { background:transparent !important; }
+.x-button-confirm:not(.x-disabled) .x-inner-el { background-color:var(--rd-ok-soft) !important; }
+.x-button-confirm:not(.x-disabled) .x-icon-el, .x-button-confirm:not(.x-disabled) .x-text-el { color:var(--rd-ok) !important; }
+.x-button-decline:not(.x-disabled) .x-inner-el { background-color:var(--rd-bad-soft) !important; }
+.x-button-decline:not(.x-disabled) .x-icon-el, .x-button-decline:not(.x-disabled) .x-text-el { color:var(--rd-bad) !important; }
+
+/* Home tiles on the Radius / Networks / Other tabs */
+.rd-tile {
+  border:1px solid var(--rd-line); border-radius:var(--rd-r-lg); background:var(--rd-surface);
+  padding:12px 8px 8px; margin:3px 4px; text-align:center; color:var(--rd-fg);
+  box-shadow:0 1px 2px rgba(17,26,46,.04);
+}
+.rd-tile i { color:var(--rd-accent); }
+.rd-tile > div { margin-top:4px !important; font-size:14px; font-weight:600; color:var(--rd-fg); }
+.x-gridcell:has(.rd-tile), .x-gridrow:has(.rd-tile) { background:transparent !important; border:0 !important; }
+/* The tile grids set hideHeaders; keep their placeholder column headers out of sight */
+.x-grid:has(.rd-tile) .x-headercontainer { height:0 !important; min-height:0 !important; overflow:hidden; border:0 !important; }
+
+/* Bottom tab bar: flat surface, accent for the active tab */
+.x-tabbar .x-tab .x-inner-el { background-color:var(--rd-surface) !important; }
+.x-tabbar .x-tab .x-text-el, .x-tabbar .x-tab .x-icon-el { color:var(--rd-fg-3) !important; }
+.x-tabbar .x-tab.x-active .x-text-el, .x-tabbar .x-tab.x-active .x-icon-el { color:var(--rd-accent) !important; }
+.x-tabbar .x-tab .x-active-indicator-el { background-color:var(--rd-accent) !important; height:3px; border-radius:3px 3px 0 0; }
+.x-tabbar .x-strip-el { background-color:var(--rd-line) !important; }
+
+/* Floated forms and dialogs: light header bar instead of the Material blue one */
+.x-floated > .x-panelheader:not([class*="-panel-blue"]):not([class*="-panel-green"]),
+.x-floated > .x-dock > .x-panelheader:not([class*="-panel-blue"]):not([class*="-panel-green"]) {
+  background-color:var(--rd-surface) !important; border-bottom:1px solid var(--rd-line);
+}
+.x-floated > .x-panelheader .x-paneltitle .x-text-el,
+.x-floated > .x-dock > .x-panelheader .x-paneltitle .x-text-el { color:var(--rd-fg) !important; font-weight:600; }
+.x-floated > .x-panelheader .x-tool .x-icon-el,
+.x-floated > .x-dock > .x-panelheader .x-tool .x-icon-el { color:var(--rd-fg-2) !important; }
+.x-floated > .x-panelheader .x-paneltitle .x-icon-el,
+.x-floated > .x-dock > .x-panelheader .x-paneltitle .x-icon-el { color:var(--rd-accent) !important; }
