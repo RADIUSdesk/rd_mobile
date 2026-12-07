@@ -21,8 +21,8 @@ Ext.define('RdMobile.util.Theme', {
 
     // Brand colours, taken from the RADIUSdesk logo.
     brand       : {
-        light   : { base: '#006ff2', accent: '#006ff2' },
-        dark    : { base: '#4d9bff', accent: '#4d9bff' }
+        light   : { base: '#006ff2', accent: '#006ff2', background: '#ffffff', altBackground: '#f4f7fc' },
+        dark    : { base: '#4d9bff', accent: '#4d9bff', background: '#111a2c', altBackground: '#0b1220' }
     },
 
     modes       : ['system', 'light', 'dark'],
@@ -95,7 +95,10 @@ Ext.define('RdMobile.util.Theme', {
             Fashion.css.setVariables({
                 'dark-mode'    : dark ? 'true' : 'false',
                 'base-color'   : colours.base,
-                'accent-color' : colours.accent
+                'accent-color' : colours.accent,
+                // Match Material's panels to the navy palette in rd-theme.css
+                'background-color'     : colours.background,
+                'alt-background-color' : colours.altBackground
             });
         }
 

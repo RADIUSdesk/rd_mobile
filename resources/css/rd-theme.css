@@ -54,6 +54,8 @@ body, .x-body, .x-component, .x-button, .x-input-el, .x-gridcell, .x-gridcolumn,
 .x-button { border-radius:var(--rd-r-sm); }
 .x-button .x-text-el { text-transform:none; letter-spacing:0; font-weight:600; }
 .x-button.x-round { border-radius:999px; }
+/* Material paints the inner element (2px corners): follow the outer shape */
+.x-button .x-inner-el { border-radius:inherit; }
 
 /* Top toolbars and tab bar: flat surfaces with a hairline */
 .x-toolbar { background-color:var(--rd-surface); border-bottom:1px solid var(--rd-line); box-shadow:none; }
@@ -117,3 +119,46 @@ body, .x-body, .x-component, .x-button, .x-input-el, .x-gridcell, .x-gridcolumn,
 .green_round { border:1px solid var(--rd-ok);  background:var(--rd-ok-soft);  border-radius:var(--rd-r-md); }
 .blue_round  { border:1px solid var(--rd-accent); background:var(--rd-accent-soft); border-radius:var(--rd-r-md); }
 .red_round   { border:1px solid var(--rd-bad); background:var(--rd-bad-soft); border-radius:var(--rd-r-md); }
+
+/* ---------- Material surfaces follow the tokens ---------- */
+.x-actionsheet, .x-actionsheet > .x-body-el { background-color:var(--rd-surface); }
+.x-button.x-disabled { opacity:1; }
+.x-button.x-disabled .x-text-el, .x-button.x-disabled .x-icon-el { color:var(--rd-fg-3) !important; }
+.x-button.x-button-action.x-disabled { background-color:var(--rd-surface-2) !important; }
+.x-button.x-button-action.x-disabled .x-inner-el { background-color:transparent; }
+
+/* ---------- Login ---------- */
+.rd-login, .rd-login > .x-body-el {
+  background:
+    radial-gradient(1200px 600px at 0% 0%, var(--rd-accent-soft), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(127,216,88,.14), transparent 60%),
+    var(--rd-bg);
+}
+.rd-login > .x-body-el { padding:24px 20px calc(24px + env(safe-area-inset-bottom)); }
+.rd-login-card, .rd-login-card .x-formpanel-body-el {
+  background:var(--rd-surface) !important; border-radius:var(--rd-r-lg);
+}
+.rd-login-card {
+  border:1px solid var(--rd-line); box-shadow:var(--rd-shadow);
+}
+.rd-login-card .x-formpanel-body-el { padding:32px 28px 28px; }
+.rd-login-brand { text-align:center; margin-bottom:20px; }
+.rd-login-logo { width:56px; height:56px; display:block; margin:0 auto 14px; }
+.rd-login-title { font-size:22px; font-weight:700; letter-spacing:-.01em; color:var(--rd-fg); }
+.rd-login-sub { font-size:14px; color:var(--rd-fg-2); margin-top:4px; }
+
+.rd-login .x-field { margin-bottom:12px; }
+.rd-login .x-field .x-label-el { color:var(--rd-fg-2); font-weight:600; font-size:13px; }
+.rd-login .x-field .x-body-wrap-el, .rd-login .x-field .x-input-wrap-el { background:transparent; }
+.rd-login .x-input-el { color:var(--rd-fg); font-size:16px; }
+.rd-login .x-input-el::placeholder { color:var(--rd-fg-3); opacity:1; }
+
+.rd-login-error {
+  background:var(--rd-bad-soft); color:var(--rd-bad); border-radius:var(--rd-r-sm);
+  padding:10px 12px; font-size:13px; margin:4px 0 12px;
+}
+.rd-login-btn { width:100%; height:44px; margin-top:8px; border-radius:var(--rd-r-md) !important; }
+.rd-login-btn:not(.x-disabled) { background-color:var(--rd-accent) !important; }
+.rd-login-btn:not(.x-disabled) .x-text-el, .rd-login-btn:not(.x-disabled) .x-icon-el { color:var(--rd-accent-fg) !important; }
+.rd-login-btn .x-text-el { font-size:15px; }
+.rd-login-foot { margin-top:20px; font-size:12px; color:var(--rd-fg-3); text-align:center; }
