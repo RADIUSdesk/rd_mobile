@@ -52,89 +52,38 @@ SPDX-License-Identifier: GPL-3.0-or-later
 </head>
 <body>
 
-<div id="target">
-	<div id="loadSpin" class="spinner">
-		<div class="rect1"></div>
-		<div class="rect2"></div>
-		<div class="rect3"></div>
-		<div class="rect4"></div>
-		<div class="rect5"></div>
+<div id="target" role="status" aria-label="Loading RADIUSdesk">
+	<div class="rd-boot">
+		<img class="rd-boot-logo" src="resources/images/logo.svg" alt="" width="64" height="64">
+		<div class="rd-boot-spin"></div>
 	</div>
-	<div id="loading">
-	  <div class="loading-indicator">
-		loading...
-	  </div>
-	</div>	
 </div>
 
 <style>
-
-
+/* Boot screen, shown until the app launches (Application.js fades #target out).
+   Plain colours: rd-theme.css is not loaded yet. */
+html, body { margin:0; background:#f4f7fc; }
 html[data-theme="dark"], html[data-theme="dark"] body { background:#0b1220; }
 
 #target {
-    transition: opacity 1s;
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    background: inherit;
+    transition: opacity .4s ease;
 }
-
-.spinner {
-  margin: 100px auto;
-  width: 50px;
-  height: 30px;
-  text-align: center;
-  font-size: 10px;
+.rd-boot { display:flex; flex-direction:column; align-items:center; gap:28px; }
+.rd-boot-logo { width:64px; height:64px; animation: rd-boot-pulse 1.6s ease-in-out infinite; }
+.rd-boot-spin {
+    width:28px; height:28px; border-radius:50%;
+    border:3px solid rgba(0,111,242,.18); border-top-color:#006ff2;
+    animation: rd-boot-rotate .8s linear infinite;
 }
-
-.spinner > div {
-  background-color: #006ff2;
-  height: 100%;
-  width: 6px;
-  display: inline-block;
-  
-  -webkit-animation: stretchdelay 1.2s infinite ease-in-out;
-  animation: stretchdelay 1.2s infinite ease-in-out;
+html[data-theme="dark"] .rd-boot-spin { border-color:rgba(77,155,255,.2); border-top-color:#4d9bff; }
+@keyframes rd-boot-rotate { to { transform: rotate(360deg); } }
+@keyframes rd-boot-pulse { 0%,100% { opacity:1; } 50% { opacity:.7; } }
+@media (prefers-reduced-motion: reduce) {
+    .rd-boot-logo, .rd-boot-spin { animation-duration: 3s; }
 }
-
-.spinner .rect2 {
-  -webkit-animation-delay: -1.1s;
-  animation-delay: -1.1s;
-}
-
-.spinner .rect3 {
-  -webkit-animation-delay: -1.0s;
-  animation-delay: -1.0s;
-}
-
-.spinner .rect4 {
-  -webkit-animation-delay: -0.9s;
-  animation-delay: -0.9s;
-}
-
-.spinner .rect5 {
-  -webkit-animation-delay: -0.8s;
-  animation-delay: -0.8s;
-}
-
-@-webkit-keyframes stretchdelay {
-  0%, 40%, 100% { -webkit-transform: scaleY(0.4) }  
-  20% { -webkit-transform: scaleY(1.0) }
-}
-
-@keyframes stretchdelay {
-  0%, 40%, 100% { transform: scaleY(0.4) }  
-  20% { transform: scaleY(1.0) }
-}
-.loading-indicator {
-	color: #006ff2;
-	text-align: center;
-	font-size: 34px;
-    font-stretch: ultra-expanded;
-    line-height: 16px;
-    font-family: "Open Sans", "Helvetica Neue", helvetica, arial, verdana, sans-serif;
-    padding-bottom: 100px;
-}
-
-
-
 </style>
 </body>
 </html>

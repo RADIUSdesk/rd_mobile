@@ -22,13 +22,21 @@ Ext.define('RdMobile.view.login.vcLogin', {
         var form    = me.lookup('form');
         var button  = me.lookup('button');
         me.showError(null);
-        button.setDisabled(!form.isValid());
+        button.setDisabled(!me.canSubmit());
     },
 
-    // Enter in either field submits once the form is valid.
+    // Material treats an untouched required field as valid, so also insist
+    // that both fields have a value.
+    canSubmit: function(){
+        var form    = this.lookup('form');
+        var values  = form.getValues();
+        return form.isValid() && !Ext.isEmpty(values.username) && !Ext.isEmpty(values.password);
+    },
+
+    // Enter in either field submits once both fields are filled in.
     onFieldAction: function(){
         var me = this;
-        if(me.lookup('form').isValid() && !me.busy){
+        if(me.canSubmit() && !me.busy){
             me.onLoginTap();
         }
     },
