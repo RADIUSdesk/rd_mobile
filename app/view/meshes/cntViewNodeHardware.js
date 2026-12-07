@@ -18,21 +18,21 @@ Ext.define('RdMobile.view.meshes.cntViewNodeHardware', {
 			itemId	: 'cntInfo',
 			tpl		: new Ext.XTemplate(
 				'<tpl if="gateway==\'yes\'">',
-            			'<div class="item-main" style="color:#0c3b99;">', //#0c3b99; border:1px solid #a3aeb8;
+            			'<div class="item-main" style="color:var(--rd-accent-ink);">', //var(--rd-accent-ink); border: 1px solid var(--rd-line-strong);
             	'<tpl else>',
-            			'<div class="item-main" style="color:#727478;font-style:italic;">',
+            			'<div class="item-main" style="color:var(--rd-fg-3);font-style:italic;">',
             	'</tpl>',
 					"<tpl if='reboot_flag == \"1\"'>",
-						'<i class="fa fa-power-off" style="color:orange;"></i>  ',
+						'<i class="fa fa-power-off" style="color:var(--rd-warn);"></i>  ',
 					'</tpl>',	
 					'{name}',
 					"<tpl if='wbw_active'>",
-						' (<i class="fa fa-wifi" style="color:black;"></i>)',
+						' (<i class="fa fa-wifi" style="color:var(--rd-fg);"></i>)',
 					'</tpl>',
 				'</div>',
 				'<div class="two-columns-grid">',
-					'<div class="item-value" style="text-align:right;color:#2b3f61;"><i class="fa fa-sitemap fa-1x"></i> {mesh}</div>',	
-					'<div class="item-value" style="color:#2b3f61;"><i class="fa fa-cogs fa-1x"></i> ',
+					'<div class="item-value" style="text-align:right;color:var(--rd-accent-ink);"><i class="fa fa-sitemap fa-1x"></i> {mesh}</div>',	
+					'<div class="item-value" style="color:var(--rd-accent-ink);"><i class="fa fa-cogs fa-1x"></i> ',
 						"<tpl if='config_state == \"never\"'>",
 							'<span class="clr-orange">Never Before</span>',
 						'</tpl>',
@@ -84,7 +84,7 @@ Ext.define('RdMobile.view.meshes.cntViewNodeHardware', {
 							width	: 25,
 							height	: 20,
 							values	: [],
-							sliceColors : [ 'green', '#a6221f' ],
+							sliceColors : [ '#2fa866', '#d9483d' ], // ok / bad: mid tones that read on light and dark (canvas, so no CSS vars)
 						},
 						{					
 							xtype	: 'sparklinebar',
@@ -97,8 +97,8 @@ Ext.define('RdMobile.view.meshes.cntViewNodeHardware', {
 							flex	: 1,
 							itemId	: 'sklBar',
 							colorMap: {
-								":8": "#a6221f",
-								"9:": "green"
+								":8": "#d9483d",
+								"9:": "#2fa866"
 							}
 						}						
 					]

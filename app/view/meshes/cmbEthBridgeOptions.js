@@ -18,9 +18,9 @@ Ext.define('RdMobile.view.meshes.cmbEthBridgeOptions', {
                     "<tpl if='type == \"captive_portal\"'><span style=\"font-weight:bold;font-size:16px;\"><i class=\"fa fa-key\"></i> {type}</span></tpl>",
                     "<tpl if='type == \"nat\"'><span style=\"font-weight:bold;font-size:16px;\"><i class=\"fa fa-arrows-alt\"></i> {type}</span></tpl>",
                 '</div>',
-                '<tpl if="Ext.isEmpty(entries)"><div style=\"color:grey;font-size:12px;\">No SSID Connected</div></tpl>', 
+                '<tpl if="Ext.isEmpty(entries)"><div style=\"color:var(--rd-fg-3);font-size:12px;\">No SSID Connected</div></tpl>', 
                 '<tpl for="entries">',     // interrogate the kids property within the data
-                    '<div style=\"color:#006622;font-size:12px;\"><i class=\"fa fa-wifi\"></i> SSID {name}</div>',
+                    '<div style=\"color:var(--rd-ok);font-size:12px;\"><i class=\"fa fa-wifi\"></i> SSID {name}</div>',
                 '</tpl>',
             '</div>',
         '</tpl>'

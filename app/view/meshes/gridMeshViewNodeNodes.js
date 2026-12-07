@@ -86,9 +86,9 @@ Ext.define('RdMobile.view.meshes.gridMeshViewNodeNodes', {
 		            xtype: 'widgetcell',
 		            widget: {
 		            	xtype: 'rdCustomProgressBar',
-						minGradient: {red: 179, green: 0, blue: 3},
-						midGradient: {red: 179, green: 125, blue: 0},
-						maxGradient: {red: 2, green: 92, blue: 6},
+						minGradient: {red: 217, green: 72, blue: 61},
+						midGradient: {red: 222, green: 160, blue: 48},
+						maxGradient: {red: 47, green: 168, blue: 98},
 		                //xtype: 'progress',
 		                height: 30,
 		                bind: {
@@ -109,9 +109,9 @@ Ext.define('RdMobile.view.meshes.gridMeshViewNodeNodes', {
 		            xtype: 'widgetcell',
 		            widget: {
 		            	xtype: 'rdCustomProgressBar',
-						minGradient: {red: 255, green: 51, blue: 0},
-						midGradient: {red: 255, green: 204, blue: 0},
-						maxGradient: {red: 2, green: 92, blue: 6},
+						minGradient: {red: 217, green: 72, blue: 61},
+						midGradient: {red: 222, green: 160, blue: 48},
+						maxGradient: {red: 47, green: 168, blue: 98},
 		                //xtype: 'progress',
 		                height: 30,
 		                bind: {

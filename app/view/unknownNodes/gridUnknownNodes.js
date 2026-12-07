@@ -57,7 +57,7 @@ Ext.define('RdMobile.view.unknownNodes.gridUnknownNodes', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntUnknownNodes').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NEW ARRIVALS</div></div>');
+                	this.up('cntUnknownNodes').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NEW ARRIVALS</div></div>');
                 },
                 scope: this
             },

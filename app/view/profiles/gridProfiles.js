@@ -52,7 +52,7 @@ Ext.define('RdMobile.view.profiles.gridProfiles', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntProfiles').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">PROFILES</div></div>');
+                	this.up('cntProfiles').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">PROFILES</div></div>');
                 },
                 scope: this
             },
@@ -69,12 +69,12 @@ Ext.define('RdMobile.view.profiles.gridProfiles', {
 					tpl: new Ext.XTemplate(
                 	'<div class="grid-tpl-item">',
 		                '<div class="item-main">',
-		                	'<tpl if="for_system"><span style="color:#0d8024;"><i class="fas fa-umbrella"></i></span></tpl>',
+		                	'<tpl if="for_system"><span style="color:var(--rd-ok);"><i class="fas fa-umbrella"></i></span></tpl>',
 		                	' {name}',
 		                '</div>',
 		             		'<tpl if="Ext.isEmpty(profile_components)"><div></div></tpl>',
 				            '<tpl for="profile_components">',     // interrogate the profile_components property within the data
-				                "<div style=\"color:#3e3f40;text-align:center;\"><i class=\"fas fa-puzzle-piece\"></i></i>   {groupname} <small><i>(priority => {priority})</i></small></div>",
+				                "<div style=\"color:var(--rd-fg-2);text-align:center;\"><i class=\"fas fa-puzzle-piece\"></i></i>   {groupname} <small><i>(priority => {priority})</i></small></div>",
 				            '</tpl>',
                     '</div>',
                 ),

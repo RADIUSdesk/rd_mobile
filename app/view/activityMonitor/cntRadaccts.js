@@ -25,7 +25,7 @@ Ext.define('RdMobile.view.activityMonitor.cntRadaccts', {
 				{
 					xtype	: 'label',
 					itemId	: 'lblInfo',
-					tpl	    : '<div style="color:#3e3f40;text-align: center;font-size:small">{day}<div style="font-size: xx-small;">{span}</div><div style="font-size: xx-small;">{timezone}</div></div>',
+					tpl	    : '<div style="color:var(--rd-fg-2);text-align: center;font-size:small">{day}<div style="font-size: xx-small;">{span}</div><div style="font-size: xx-small;">{timezone}</div></div>',
 					data	: {}
 				},
 				{ xtype: 'spacer'},

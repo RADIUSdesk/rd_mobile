@@ -34,7 +34,7 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 						itemId	: 'lblInfo',
 						padding	: 5,
 						tpl	    : new Ext.XTemplate(
-							'<div style="color:#3e3f40;text-align: center;font-size:small">{ap_name}',
+							'<div style="color:var(--rd-fg-2);text-align: center;font-size:small">{ap_name}',
 								'<div style="font-size: x-small;">{ssid}</div>',
 								'<div style="font-size: x-small;">{span}</div>',
 							'</div>'
@@ -103,22 +103,22 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 			tpl      	: new Ext.XTemplate(
 			    '<tpl if="cloud_flag & block_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			        '  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-cloud"></i>  <i class="fa fa-ban"></i></span>',
+			        '  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-cloud"></i>  <i class="fa fa-ban"></i></span>',
 			   	'<tpl elseif="cloud_flag & firewall_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			    	'  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-cloud"></i>  <i class="fa fa-fire"></i> {fw_profile}</span>',
+			    	'  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-cloud"></i>  <i class="fa fa-fire"></i> {fw_profile}</span>',
 			    '<tpl elseif="cloud_flag & limit_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			    	'  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-cloud"></i>  <i class="fa fa-tachometer-alt"></i> (<i class="fa fa-arrow-circle-down"></i> {bw_down} / <i class="fa fa-arrow-circle-up"></i> {bw_up} )</span>',
+			    	'  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-cloud"></i>  <i class="fa fa-tachometer-alt"></i> (<i class="fa fa-arrow-circle-down"></i> {bw_down} / <i class="fa fa-arrow-circle-up"></i> {bw_up} )</span>',
 			    '<tpl elseif="block_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			        '  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-ban"></i></span>',
+			        '  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-ban"></i></span>',
 			  	'<tpl elseif="firewall_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			        '  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-fire"></i> {fw_profile}</span>',
+			        '  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-fire"></i> {fw_profile}</span>',
 			    '<tpl elseif="limit_flag">',
 			    	'<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
-			        '  <span style="font-size:110%;color:#cc6600;"><i class="fa fa-tachometer-alt"></i> (<i class="fa fa-arrow-circle-down"></i> {bw_down} / <i class="fa fa-arrow-circle-up"></i> {bw_up} )</span>',
+			        '  <span style="font-size:110%;color:var(--rd-warn);"><i class="fa fa-tachometer-alt"></i> (<i class="fa fa-arrow-circle-down"></i> {bw_down} / <i class="fa fa-arrow-circle-up"></i> {bw_up} )</span>',
 			    '<tpl else>',
 			        '<tpl if="alias">{alias}<tpl else>{mac}</tpl>',
 			    '</tpl>'
@@ -169,6 +169,8 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 	    		grid,	    		
 	    		{
 				   xtype	: 'polar',
+				   colors	: RdMobile.util.Theme.chartColors(),
+				   background: 'rgba(0,0,0,0)', // 'transparent' is misparsed by Ext charts
 				   itemId	: 'plrTopTen',
 				   layout 	: 'fit',		
 				   interactions: ['rotate', 'itemhighlight'],
@@ -179,6 +181,7 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
                        angleField   : 'data_total',
                        label        : {
                            field    : 'name',
+                           fillStyle: RdMobile.util.Theme.chartPieLabel().color,
                            display  : 'rotate'
                        },
                        donut        : 10,
@@ -194,14 +197,18 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 		 		},
 		 		{
 		 			xtype	: 'cartesian',
+		 			colors	: RdMobile.util.Theme.chartColors(),
+		 			background: 'rgba(0,0,0,0)', // 'transparent' is misparsed by Ext charts
 		 			itemId	: 'crtTopTen',
 		 			store	: store_bar,
 		 			axes: [
 				        {
 				            type        : 'numeric',
+				            label       : RdMobile.util.Theme.chartAxisLabel(),
+				            style       : RdMobile.util.Theme.chartAxisStyle(),
 				            position    : 'left',
 				            adjustByMajorUnit: true,
-				            grid        : true,
+				            grid        : RdMobile.util.Theme.chartGrid(),
 				            fields      : ['data_in', 'data_out'],
 				            renderer    : function(axis, label, layoutContext) {
 				                return Ext.ux.bytesToHuman(label);
@@ -209,6 +216,8 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 				            minimum: 0
 				        }, {
 				            type        : 'category',
+				            label       : RdMobile.util.Theme.chartAxisLabel(),
+				            style       : RdMobile.util.Theme.chartAxisStyle(),
 				            position    : 'bottom',
 				            grid        : false,
 				            fields      : ['time_unit']
@@ -224,9 +233,7 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 				            style   : {
 				                opacity: 0.80
 				            },
-				            highlight: {
-				                fillStyle: 'yellow'
-				            }
+				            highlight: RdMobile.util.Theme.chartHighlight()
 				        }
 				    ]		 		
 		 		}		    		
@@ -313,7 +320,7 @@ Ext.define('RdMobile.view.aps.cntApViewSsidsGraph', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '1px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				},
 				{

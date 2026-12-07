@@ -50,7 +50,7 @@ Ext.define('RdMobile.view.mainNetworks.gridMainNetworks', {
                 text: 'Col1',
                 xtype: 'templatecolumn',                
                 tpl : new Ext.XTemplate(
-                    '<div style="border-radius: 5px;border: 1px solid #7c7d80;padding-top: 10px; margin: 2px;text-align: center; color:#0677c7">',
+                    '<div class="rd-tile">',
                     '<tpl for="0">',
                     	'<i class="fa fa-{fa} fa-2x"></i>',
                     	'<div style="margin-top: 0.25em;padding: 2px; margin: 2px;">{name}</div>',
@@ -66,7 +66,7 @@ Ext.define('RdMobile.view.mainNetworks.gridMainNetworks', {
                 text: 'Col2',
                 xtype: 'templatecolumn',                
                 tpl : new Ext.XTemplate(
-                    '<div style="border-radius: 5px;border: 1px solid #7c7d80;padding-top: 10px; margin: 2px;text-align: center; color:#0677c7">',
+                    '<div class="rd-tile">',
                     '<tpl for="1">',
                     	'<i class="fa fa-{fa} fa-2x"></i>',
                     	'<div style="margin-top: 0.25em;padding: 2px; margin: 2px;">{name}</div>',

@@ -49,7 +49,7 @@ Ext.define('RdMobile.view.dynamicClients.gridUnknownDynamicClients', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntUnknownDynamicClients').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">New Arrivals</div></div>');
+                	this.up('cntUnknownDynamicClients').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">New Arrivals</div></div>');
                 },
                 scope: this
             },

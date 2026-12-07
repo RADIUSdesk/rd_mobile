@@ -87,7 +87,7 @@ Ext.define('RdMobile.view.meshes.gridMeshes', {
                             "</tpl>",
 						'</div>',
                     	'<div class="two-columns-grid">',
-							'<div class="item-lbl"><span style="font-size:larger;color:#6c7275;">{node_count}</span> Nodes :</div>',					
+							'<div class="item-lbl"><span style="font-size:larger;color:var(--rd-fg-2);">{node_count}</span> Nodes :</div>',					
 							'<div class="item-value">',
                                 '<tpl if="nodes_up &gt; 0">',
                                     '<span class="clr-green">{nodes_up} ONLINE  </span>/',

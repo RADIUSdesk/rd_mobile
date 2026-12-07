@@ -49,7 +49,7 @@ Ext.define('RdMobile.view.nas.gridNas', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntNas').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NASes</div></div>');
+                	this.up('cntNas').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NASes</div></div>');
                 },
                 scope: this
             },
@@ -63,7 +63,7 @@ Ext.define('RdMobile.view.nas.gridNas', {
                 cell: {
 					encodeHtml: false,
 					tpl: new Ext.XTemplate(
-                	'<div style="border-radius: 5px;border: 1px solid #a3aeb8;padding: 2px; margin: 2px;text-align: center; color:#0677c7">',
+                	'<div style="border-radius: 5px;border: 1px solid var(--rd-line-strong);padding: 2px; margin: 2px;text-align: center; color:var(--rd-accent-ink)">',
 		                '<div style="font-size: large;">',
 		                	' {nasname}',
 		                '</div>',

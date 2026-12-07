@@ -87,7 +87,7 @@ Ext.define('RdMobile.view.aps.pnlApDetail', {
 							width	: 25,
 							height	: 20,
 							values	: [],
-							sliceColors : [ 'green', '#a6221f' ],
+							sliceColors : [ '#2fa866', '#d9483d' ], // ok / bad: mid tones that read on light and dark (canvas, so no CSS vars)
 						},
 						{					
 							xtype	: 'sparklinebar',
@@ -100,8 +100,8 @@ Ext.define('RdMobile.view.aps.pnlApDetail', {
 							flex	: 1,
 							itemId	: 'sklBar',
 							colorMap: {
-								":8": "#a6221f",
-								"9:": "green"
+								":8": "#d9483d",
+								"9:": "#2fa866"
 							}
 						}						
 					]
@@ -152,9 +152,9 @@ Ext.define('RdMobile.view.aps.pnlApDetail', {
 				},
 				{
 					xtype: 'rdCustomProgressBar',
-					minGradient: {red: 179, green: 0, blue: 3},
-					midGradient: {red: 179, green: 125, blue: 0},
-					maxGradient: {red: 2, green: 92, blue: 6},
+					minGradient: {red: 217, green: 72, blue: 61},
+					midGradient: {red: 222, green: 160, blue: 48},
+					maxGradient: {red: 47, green: 168, blue: 98},
 	                //xtype: 'progress',
 	                height: 30,
 	                hidden	: true,

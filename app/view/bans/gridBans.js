@@ -64,7 +64,7 @@ Ext.define('RdMobile.view.bans.gridBans', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntBans').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">BANS</div></div>');
+                	this.up('cntBans').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">BANS</div></div>');
                 },
                 scope: this
             },

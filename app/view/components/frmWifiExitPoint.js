@@ -143,7 +143,7 @@ Ext.define('RdMobile.view.components.frmWifiExitPoint', {
 				},
 				{
                 xtype       : 'panel',
-                bodyStyle   : 'background: #e0ebeb',
+                bodyStyle   : 'background: var(--rd-surface-2)',
                 hidden      : true,
                 itemId      : 'pnlNatDhcpDetail',
                 padding		: 10,
@@ -497,7 +497,7 @@ Ext.define('RdMobile.view.components.frmWifiExitPoint', {
 				},
 				{
 		            xtype       : 'panel',
-		            bodyStyle   : 'background: #e0ebeb',
+		            bodyStyle   : 'background: var(--rd-surface-2)',
 		            hidden      : true,
 		            itemId      : 'pnlL3Detail',
 		            padding		: 10,

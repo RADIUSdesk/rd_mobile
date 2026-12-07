@@ -83,6 +83,51 @@ Ext.define('RdMobile.util.Theme', {
         return mode === 'dark';
     },
 
+    /** Current value of a CSS custom property from rd-theme.css, e.g. cssVar('--rd-fg-3'). */
+    cssVar: function (name, fallback) {
+        var v = '';
+        try { v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); } catch (e) {}
+        return v || fallback || '';
+    },
+
+    /*
+     * Chart styling. Charts draw on canvas, so they cannot use var(); these
+     * read the tokens when a chart is created (re-open a view after switching
+     * light/dark to repaint its chart).
+     */
+    chartColors: function () {
+        var me = this;
+        return [
+            me.cssVar('--rd-accent', '#006ff2'),
+            me.cssVar('--rd-ok', '#1f8a4c'),
+            me.cssVar('--rd-warn', '#b56a00'),
+            me.cssVar('--rd-accent-ink', '#0052b4'),
+            me.cssVar('--rd-bad', '#c2352b'),
+            me.cssVar('--rd-idle', '#7a8a8b'),
+            me.cssVar('--rd-fg-3', '#7a869c')
+        ];
+    },
+
+    chartAxisLabel: function () {
+        return { fillStyle: this.cssVar('--rd-fg-3', '#7a869c'), fontSize: 11 };
+    },
+
+    chartAxisStyle: function () {
+        return { strokeStyle: this.cssVar('--rd-line-strong', '#c7d2e1') };
+    },
+
+    chartGrid: function () {
+        return { strokeStyle: this.cssVar('--rd-line', '#dfe6f0'), lineWidth: 1 };
+    },
+
+    chartHighlight: function () {
+        return { fillStyle: this.cssVar('--rd-warn', '#b56a00'), strokeStyle: this.cssVar('--rd-surface', '#ffffff') };
+    },
+
+    chartPieLabel: function () {
+        return { color: this.cssVar('--rd-fg', '#111a2e'), font: '11px ' + (this.cssVar('--rd-f-ui') || 'sans-serif') };
+    },
+
     apply: function () {
         var me      = this,
             dark    = me.isDark(),
