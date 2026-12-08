@@ -29,8 +29,7 @@ Ext.define('RdMobile.view.nas.vcNasEdit', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}else{
@@ -50,9 +49,9 @@ Ext.define('RdMobile.view.nas.vcNasEdit', {
 				    me.getView().setValues(jsonData.data);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     },
     chkSessionAutoCloseChange : function(chk,value){

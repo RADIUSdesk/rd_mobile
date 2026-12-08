@@ -61,7 +61,7 @@ Ext.define('RdMobile.view.meshes.gridNodes', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntNodes').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NODES</div></div>');
+                	this.up('cntNodes').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">NODES</div></div>');
                 },
                 scope: this
             },
@@ -107,14 +107,14 @@ Ext.define('RdMobile.view.meshes.gridNodes', {
                 tpl		: new Ext.XTemplate(
                 	
 		            	'<tpl if="gateway==\'yes\'">',
-		            		'<div class="grid-tpl-item" style="border:1px solid #0c3b99;">',
-		            			'<div class="item-main" style="color:#0c3b99;">', //#0c3b99; border:1px solid #a3aeb8;
+		            		'<div class="grid-tpl-item" style="border:1px solid var(--rd-accent);">',
+		            			'<div class="item-main" style="color:var(--rd-accent-ink);">', //var(--rd-accent-ink); border: 1px solid var(--rd-line-strong);
 		            	'<tpl else>',
 		            		'<div class="grid-tpl-item" style="">',
-		            			'<div class="item-main" style="color:#727478;font-style:italic;">',
+		            			'<div class="item-main" style="color:var(--rd-fg-3);font-style:italic;">',
 		            	'</tpl>',
 		            		"<tpl if='reboot_flag == \"1\"'>",
-		            			'<i class="fa fa-power-off" style="color:orange;"></i>  ',
+		            			'<i class="fa fa-power-off" style="color:var(--rd-warn);"></i>  ',
 		            		'</tpl>',			            
 			            	'{name}',
 			            '</div>',

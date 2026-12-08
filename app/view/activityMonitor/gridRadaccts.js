@@ -88,7 +88,7 @@ Ext.define('RdMobile.view.activityMonitor.gridRadaccts', {
 						'<div class="two-columns-grid">',
 							'<div class="item-lbl">Stop time :</div>',
 							"<tpl if='active'>",
-								'<div class="item-value clr-grey-dark" style="color: #1e5304; background: #d4e0ce;border-radius:3px;border:1px solid #1e5304;">{online_human} online</div>',
+								'<div class="item-value clr-grey-dark" style="color: var(--rd-ok); background: var(--rd-ok-soft);border-radius:3px;border:1px solid var(--rd-ok);">{online_human} online</div>',
 							'<tpl else>',
 								'<div class="item-value">{acctstoptime}</div>',
 							'</tpl>',							

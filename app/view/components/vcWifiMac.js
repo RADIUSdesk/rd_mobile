@@ -46,7 +46,7 @@ Ext.define('RdMobile.view.components.vcWifiMac', {
             	    form.close();      
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{

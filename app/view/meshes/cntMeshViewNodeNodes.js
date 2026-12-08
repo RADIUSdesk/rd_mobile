@@ -29,7 +29,7 @@ Ext.define('RdMobile.view.meshes.cntMeshViewNodeNodes', {
 						itemId	: 'lblInfo',
 						padding	: 5,
 						tpl	    : new Ext.XTemplate(
-							'<div style="color:#3e3f40;text-align: center;font-size:small">{mesh_name}',
+							'<div style="color:var(--rd-fg-2);text-align: center;font-size:small">{mesh_name}',
 								'<div style="font-size: x-small;">{span}</div>',
 							'</div>'
 						),

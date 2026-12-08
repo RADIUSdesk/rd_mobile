@@ -31,9 +31,9 @@ Ext.define('RdMobile.view.meshes.vcMeshEditGeneral', {
 				    me.getView().down('#displTag').setHtml(jsonData.data.tag_path);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});  
     },
     onSubmit : function(btn){   
@@ -49,7 +49,7 @@ Ext.define('RdMobile.view.meshes.vcMeshEditGeneral', {
             		store.reload();    
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{

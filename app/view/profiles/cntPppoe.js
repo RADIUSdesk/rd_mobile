@@ -13,7 +13,7 @@ Ext.define('RdMobile.view.profiles.cntPppoe', {
     margin		: '0 0 30 0',
     padding		: 5,
     style		: {
-    	'border': '1px solid #027534'
+    	'border': '1px solid var(--rd-ok)'
 	},
     initialize: function () {
         var me      = this;
@@ -42,7 +42,7 @@ Ext.define('RdMobile.view.profiles.cntPppoe', {
 						margin	: 0,
 						style	: {
 			   				'font-size' 	: '1.5em',
-			   				'color'			: '#027534'
+			   				'color'			: 'var(--rd-ok)'
 						},
 						flex	: 1			
 					}							
@@ -53,7 +53,7 @@ Ext.define('RdMobile.view.profiles.cntPppoe', {
 			    itemId      : 'cntDetail',
 			    margin		: '10 0 0 0',
 			    style		: {
-    				background: '#f0fcf2'
+    				background: 'var(--rd-ok-soft)'
 				},
 			    items       : [
 			       {

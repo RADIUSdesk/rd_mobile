@@ -28,8 +28,7 @@ Ext.define('RdMobile.view.dynamicClients.vcDynamicClientAdd', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}else{
@@ -49,9 +48,9 @@ Ext.define('RdMobile.view.dynamicClients.vcDynamicClientAdd', {
 				    me.getView().setValues(jsonData.data);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     },
     onCmbNasTypesChange : function(cmb,value){

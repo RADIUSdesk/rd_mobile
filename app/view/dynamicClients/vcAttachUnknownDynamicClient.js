@@ -27,8 +27,7 @@ Ext.define('RdMobile.view.dynamicClients.vcAttachUnknownDynamicClient', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}else{

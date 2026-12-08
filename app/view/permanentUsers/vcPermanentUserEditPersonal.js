@@ -30,9 +30,9 @@ Ext.define('RdMobile.view.permanentUsers.vcPermanentUserEditPersonal', {
 				    me.getView().setValues(jsonData.data);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});   
     },
     onSubmit : function(btn){   
@@ -48,7 +48,7 @@ Ext.define('RdMobile.view.permanentUsers.vcPermanentUserEditPersonal', {
             	    store.reload();         
                 },
                 failure: function(form, result) {
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

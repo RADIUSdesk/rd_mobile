@@ -72,7 +72,7 @@ Ext.define('RdMobile.view.wizard.vcWizard', {
        
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);
+                	RdMobile.util.Errors.formFailure(form, result);
                 	f.setMasked(false);          
                 }
             });    	
@@ -93,9 +93,9 @@ Ext.define('RdMobile.view.wizard.vcWizard', {
 				    pnl.setValues(jsonData.data);       
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});
     },
     onBtnTwoNextClick: function(b){
@@ -120,7 +120,7 @@ Ext.define('RdMobile.view.wizard.vcWizard', {
 		            me.getView().setActiveItem(me.getView().getLayout().next()); //Zero based
 		        },
 		         failure: function(form,result ) {
-                	form.setErrors(result.errors);
+                	RdMobile.util.Errors.formFailure(form, result);
                 	f.setMasked(false);          
                 }
 		    });
@@ -174,7 +174,7 @@ Ext.define('RdMobile.view.wizard.vcWizard', {
 		            }	           
 		        },
 		        failure: function(form,result ) {
-                	form.setErrors(result.errors);
+                	RdMobile.util.Errors.formFailure(form, result);
                 	f.setMasked(false);          
                 }
 		    });

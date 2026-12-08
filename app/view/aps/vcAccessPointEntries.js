@@ -82,10 +82,12 @@ Ext.define('RdMobile.view.aps.vcAccessPointEntries', {
 				    method: 'POST',          
 				    jsonData: [{'id': me.sel.get('id')}],
 				    success: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getAsMenu().hide();
 				    },                                    
 				    failure: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getAsMenu().hide();
 				    }
@@ -118,9 +120,9 @@ Ext.define('RdMobile.view.aps.vcAccessPointEntries', {
         			w.show();       			        
         		}
 		  	},
-		  	failure: function() {
-		    	console.log('in failure');
-		  	}
+		  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 		});      
     },
     onGridChildTap : function(a,sel){

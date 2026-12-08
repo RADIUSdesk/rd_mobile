@@ -175,10 +175,12 @@ Ext.define('RdMobile.view.profileComponents.vcProfileComponents', {
                     method	: 'POST',          
                     jsonData: list,
                     success	: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
 				    },                                    
 				    failure: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
 				    }
@@ -199,10 +201,12 @@ Ext.define('RdMobile.view.profileComponents.vcProfileComponents', {
                     method	: 'POST',          
                     jsonData: list,
                     success: function(batch,options){
+                        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
                         me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
                     },                                    
                     failure: function(batch,options){
+                        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
                         me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
                     }

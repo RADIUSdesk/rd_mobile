@@ -34,8 +34,7 @@ Ext.define('RdMobile.view.profiles.vcProfileEditAdvanced', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

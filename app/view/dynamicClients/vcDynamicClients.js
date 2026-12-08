@@ -141,10 +141,12 @@ Ext.define('RdMobile.view.dynamicClients.vcDynamicClients', {
 				    method: 'POST',          
 				    jsonData: [{'id': me.sel.get('id')}],
 				    success: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
 				    },                                    
 				    failure: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getView().down('#asMenu').hide();
 				    }

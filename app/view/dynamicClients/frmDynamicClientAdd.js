@@ -41,7 +41,7 @@ Ext.define('RdMobile.view.dynamicClients.frmDynamicClientAdd', {
             padding	: 10,
             hidden  : true,
             disabled: true,
-            style   : {'background' : '#e0ebeb'},
+            style   : {'background' : 'var(--rd-surface-2)'},
             items   : [
                 {
                     xtype       : 'combobox',
@@ -127,13 +127,13 @@ Ext.define('RdMobile.view.dynamicClients.frmDynamicClientAdd', {
                             '<h4>API Connection Is Good</h4>', 
                              '<dl>',
                                 '<tpl foreach=".">',
-                                    '<dt style="color:#c1c1c1">{$}</dt>', // the special **`{$}`** variable contains the property name
-                                    '<dd style="color:#014a8a; font-size:14px;">{.}</dd>', // within the loop, the **`{.}`** variable is set to the property value
+                                    '<dt style="color:var(--rd-fg-3)">{$}</dt>', // the special **`{$}`** variable contains the property name
+                                    '<dd style="color:var(--rd-accent-ink); font-size:14px;">{.}</dd>', // within the loop, the **`{.}`** variable is set to the property value
                                 '</tpl>',
                             '</dl>',
                         '</div>'
                     ),
-                    bodyStyle   : 'background: #ebffed',
+                    bodyStyle   : 'background: var(--rd-ok-soft)',
                     data    : {}
                 }         
             ]
@@ -145,7 +145,7 @@ Ext.define('RdMobile.view.dynamicClients.frmDynamicClientAdd', {
             padding	: '0 10 0 10',
             hidden  : true,
             disabled: true,
-            style   : { background : '#e0ebeb'},
+            style   : { background : 'var(--rd-surface-2)'},
             items   : [
                 {
                     xtype       	: 'textfield',

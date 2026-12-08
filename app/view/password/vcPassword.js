@@ -68,7 +68,7 @@ Ext.define('RdMobile.view.password.vcPassword', {
             		me.userChanged(cmb);       
                 },
                 failure: function(form, result) {
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

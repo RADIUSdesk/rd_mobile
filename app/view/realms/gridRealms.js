@@ -52,7 +52,7 @@ Ext.define('RdMobile.view.realms.gridRealms', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntRealms').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">REALMS</div></div>');
+                	this.up('cntRealms').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">REALMS</div></div>');
                 },
                 scope: this
             },

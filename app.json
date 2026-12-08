@@ -247,6 +247,10 @@
             "path": "${build.out.css.path}",
             "bundle": true,
             "exclude": ["fashion"]
+        },
+        {
+            // RADIUSdesk skin: colour tokens, light/dark mode, shared classes
+            "path": "resources/css/rd-theme.css"
         }
     ],
 

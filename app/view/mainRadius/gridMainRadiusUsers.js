@@ -50,7 +50,7 @@ Ext.define('RdMobile.view.mainRadius.gridMainRadiusUsers', {
                 text: 'Col1',
                 xtype: 'templatecolumn',                
                 tpl : new Ext.XTemplate(
-                    '<div style="border-radius: 5px;border: 1px solid #7c7d80;padding-top: 10px; margin: 2px;text-align: center; color:#0677c7">',
+                    '<div class="rd-tile">',
                     '<i class="fa fa-{col_0_fa} fa-2x"></i>',
                     '<div style="margin-top: 0.25em;padding: 2px; margin: 2px;">{col_0_name}</div>',
                     '</div>',
@@ -64,7 +64,7 @@ Ext.define('RdMobile.view.mainRadius.gridMainRadiusUsers', {
                 text: 'Col2',
                 xtype: 'templatecolumn',                
                 tpl : new Ext.XTemplate(
-                    '<div style="border-radius: 5px;border: 1px solid #7c7d80;padding-top: 10px; margin: 2px;text-align: center; color:#0677c7">',
+                    '<div class="rd-tile">',
                     '<i class="fa fa-{col_1_fa} fa-2x"></i>',
                     '<div style="margin-top: 0.25em;padding: 2px; margin: 2px;">{col_1_name}</div>',
                     '</div>',

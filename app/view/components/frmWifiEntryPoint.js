@@ -266,7 +266,7 @@ Ext.define('RdMobile.view.components.frmWifiEntryPoint', {
 		    },
 		    {	
 		    	xtype		: 'container',
-		    	style  		: 'background: #e0ebeb',
+		    	style  		: 'background: var(--rd-surface-2)',
 		    	hidden		: true,
 		    	disabled	: true,
 		    	itemId		: 'pnlFastRoaming',

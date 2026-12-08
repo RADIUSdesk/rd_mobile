@@ -100,7 +100,7 @@ Ext.define('RdMobile.view.dynamicClients.cntDynamicClients', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '1px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				},
 				{
@@ -123,9 +123,9 @@ Ext.define('RdMobile.view.dynamicClients.cntDynamicClients', {
 				 },	
 				 {
 					xtype	: 'label',
-					html	: '<div style="font-size: x-small;text-align: center;"><i class="far fa-lightbulb"></i> Site Wide Shared Secret</div><div style="color:#3e3f40;text-align: center;">testing123</div>',
+					html	: '<div style="font-size: x-small;text-align: center;"><i class="far fa-lightbulb"></i> Site Wide Shared Secret</div><div style="color:var(--rd-fg-2);text-align: center;">testing123</div>',
 					style	: {
-		   				'border-bottom' : '1px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				},
 			 ]

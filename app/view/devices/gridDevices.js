@@ -55,7 +55,7 @@ Ext.define('RdMobile.view.devices.gridDevices', {
 		            console.log('Error encountered');
 		        },
 		        metachange : function(store,meta,options) {
-                	this.up('cntDevices').down('#lblMeta').setHtml('<div style="color:#3e3f40;text-align: center;">'+meta.total+'<div style="font-size: xx-small;">DEVICES</div></div>');
+                	this.up('cntDevices').down('#lblMeta').setHtml('<div style="color:var(--rd-fg-2);text-align: center;">'+meta.total+'<div style="font-size: xx-small;">DEVICES</div></div>');
                 },
                 scope: this
             },

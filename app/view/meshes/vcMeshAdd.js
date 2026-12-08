@@ -17,13 +17,13 @@ Ext.define('RdMobile.view.meshes.vcMeshAdd', {
                 url                 : me.getUrlAdd(),
                 waitMsg				: 'Add MESH Network',
                 success: function(form, result) {
-                	if(!form.down('#chkMultiple').isChecked){
+                	if(!form.down('#chkMultiple').isChecked()){
             	    	form.close();
             	    }
             	    store.reload();        
                 },
                 failure: function(form,result ) {
-                	form.setErrors(result.errors);          
+                	RdMobile.util.Errors.formFailure(form, result);          
                 }
             });    	
     	}else{

@@ -29,8 +29,7 @@ Ext.define('RdMobile.view.bans.vcBanAdd', {
             	    store.reload();        
                 },
                 failure: function(form, result) {
-                
-            
+                    RdMobile.util.Errors.formFailure(form, result);
                 }
             });    	
     	}

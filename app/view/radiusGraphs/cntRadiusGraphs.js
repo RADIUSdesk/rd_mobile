@@ -65,7 +65,7 @@ Ext.define('RdMobile.view.radiusGraphs.cntRadiusGraphs', {
 						{
 							xtype	: 'label',
 							itemId	: 'lblInfo',
-							tpl	    : '<div style="color:#3e3f40;text-align: center;font-size:small">{day}<div style="font-size: xx-small;">{span}</div><div style="font-size: xx-small;">{timezone}</div></div>',
+							tpl	    : '<div style="color:var(--rd-fg-2);text-align: center;font-size:small">{day}<div style="font-size: xx-small;">{span}</div><div style="font-size: xx-small;">{timezone}</div></div>',
 							data	: {}
 						},
 						{ xtype: 'spacer'},
@@ -93,13 +93,17 @@ Ext.define('RdMobile.view.radiusGraphs.cntRadiusGraphs', {
         	{
 				itemId	: 'chrtUsage',
 				xtype	: 'cartesian',
+				colors	: RdMobile.util.Theme.chartColors(),
+				background: 'rgba(0,0,0,0)', // 'transparent' is misparsed by Ext charts
 				store	: store,
 				axes	: [
 			        {
 			            type        : 'numeric',
+			            label       : RdMobile.util.Theme.chartAxisLabel(),
+			            style       : RdMobile.util.Theme.chartAxisStyle(),
 			            position    : 'left',
 			            adjustByMajorUnit: true,
-			            grid        : true,
+			            grid        : RdMobile.util.Theme.chartGrid(),
 			            fields      : ['data_in', 'data_out'],
 			            renderer    : function(axis, label, layoutContext) {
 			                return Ext.ux.bytesToHuman(label);
@@ -108,6 +112,8 @@ Ext.define('RdMobile.view.radiusGraphs.cntRadiusGraphs', {
 			        }, 
 			        {
 			            type        : 'category',
+			            label       : RdMobile.util.Theme.chartAxisLabel(),
+			            style       : RdMobile.util.Theme.chartAxisStyle(),
 			            position    : 'bottom',
 			            grid        : false,
 			            fields      : ['time_unit']
@@ -122,9 +128,7 @@ Ext.define('RdMobile.view.radiusGraphs.cntRadiusGraphs', {
 		            style   : {
 		                opacity: 0.80
 		            },
-		            highlight: {
-		                fillStyle: 'yellow'
-		            }
+		            highlight: RdMobile.util.Theme.chartHighlight()
 		        }
 			}        
         ]);      

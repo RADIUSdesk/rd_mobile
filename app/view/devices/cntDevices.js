@@ -114,7 +114,7 @@ Ext.define('RdMobile.view.devices.cntDevices', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '1px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				},
 				 {
@@ -132,7 +132,7 @@ Ext.define('RdMobile.view.devices.cntDevices', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '1px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				},
 				{

@@ -20,13 +20,13 @@ Ext.define('RdMobile.view.aps.cntViewHardware', {
 			tpl		: new Ext.XTemplate(
 				'<div class="item-main">',
 					"<tpl if='reboot_flag == \"1\"'>",
-						'<i class="fa fa-power-off" style="color:orange;"></i>  ',
+						'<i class="fa fa-power-off" style="color:var(--rd-warn);"></i>  ',
 					'</tpl>',	
 					'{name}',
 				'</div>',
 				'<div class="two-columns-grid">',
-					'<div class="item-value" style="text-align:right;color:#2b3f61;"><i class="fa fa-cubes fa-1x"></i> {ap_profile}</div>',	
-					'<div class="item-value" style="color:#2b3f61;"><i class="fa fa-cogs fa-1x"></i> ',
+					'<div class="item-value" style="text-align:right;color:var(--rd-accent-ink);"><i class="fa fa-cubes fa-1x"></i> {ap_profile}</div>',	
+					'<div class="item-value" style="color:var(--rd-accent-ink);"><i class="fa fa-cogs fa-1x"></i> ',
 						"<tpl if='config_state == \"never\"'>",
 							'<span class="clr-grey-dark">Never Fetched Before</span>',
 						'</tpl>',
@@ -78,7 +78,7 @@ Ext.define('RdMobile.view.aps.cntViewHardware', {
 							width	: 25,
 							height	: 20,
 							values	: [],
-							sliceColors : [ 'green', '#a6221f' ],
+							sliceColors : [ '#2fa866', '#d9483d' ], // ok / bad: mid tones that read on light and dark (canvas, so no CSS vars)
 						},
 						{					
 							xtype	: 'sparklinebar',
@@ -91,8 +91,8 @@ Ext.define('RdMobile.view.aps.cntViewHardware', {
 							flex	: 1,
 							itemId	: 'sklBar',
 							colorMap: {
-								":8": "#a6221f",
-								"9:": "#20e367"
+								":8": "#d9483d",
+								"9:": "#2fa866"
 							}
 						}						
 					]

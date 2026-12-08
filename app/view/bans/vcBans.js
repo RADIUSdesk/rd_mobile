@@ -121,10 +121,12 @@ Ext.define('RdMobile.view.bans.vcBans', {
 				    method: 'POST',          
 				    jsonData: [{'id': me.sel.get('id')}],
 				    success: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				         me.getAsMenu().hide();
 				    },                                    
 				    failure: function(batch,options){
+				        RdMobile.util.Errors.ajaxFailed(batch, 'Could not delete');
 				        me.reload(); //Reload from server
 				        me.getAsMenu().hide();
 				    }

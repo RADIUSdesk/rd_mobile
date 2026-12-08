@@ -87,7 +87,7 @@ Ext.define('RdMobile.view.aps.gridApProfiles', {
                             "</tpl>",
 						'</div>',
                     	'<div class="two-columns-grid">',
-							'<div class="item-lbl"><span style="font-size:larger;color:#6c7275;">{ap_count}</span> APs :</div>',					
+							'<div class="item-lbl"><span style="font-size:larger;color:var(--rd-fg-2);">{ap_count}</span> APs :</div>',					
 							'<div class="item-value">',
                                 '<tpl if="aps_up &gt; 0">',
                                     '<span class="clr-green">{aps_up} ONLINE  </span>/',

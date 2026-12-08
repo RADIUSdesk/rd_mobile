@@ -45,15 +45,19 @@ Ext.define('RdMobile.view.components.pnlWifiMacUsageGraph', {
 			},
 			{
 	 			xtype	: 'cartesian',
+	 			colors	: RdMobile.util.Theme.chartColors(),
+	 			background: 'rgba(0,0,0,0)', // 'transparent' is misparsed by Ext charts
 	 			itemId	: 'crtTopTen',
 	 			flex	: 1,
 	 			store	: store_bar,
 	 			axes: [
 			        {
 			            type        : 'numeric',
+			            label       : RdMobile.util.Theme.chartAxisLabel(),
+			            style       : RdMobile.util.Theme.chartAxisStyle(),
 			            position    : 'left',
 			            adjustByMajorUnit: true,
-			            grid        : true,
+			            grid        : RdMobile.util.Theme.chartGrid(),
 			            fields      : ['data_in', 'data_out'],
 			            renderer    : function(axis, label, layoutContext) {
 			                return Ext.ux.bytesToHuman(label);
@@ -61,6 +65,8 @@ Ext.define('RdMobile.view.components.pnlWifiMacUsageGraph', {
 			            minimum: 0
 			        }, {
 			            type        : 'category',
+			            label       : RdMobile.util.Theme.chartAxisLabel(),
+			            style       : RdMobile.util.Theme.chartAxisStyle(),
 			            position    : 'bottom',
 			            grid        : false,
 			            fields      : ['time_unit']
@@ -76,9 +82,7 @@ Ext.define('RdMobile.view.components.pnlWifiMacUsageGraph', {
 			            style   : {
 			                opacity: 0.80
 			            },
-			            highlight: {
-			                fillStyle: 'yellow'
-			            }
+			            highlight: RdMobile.util.Theme.chartHighlight()
 			        }
 			    ]		 		
 	 		}	 	

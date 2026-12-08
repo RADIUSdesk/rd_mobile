@@ -59,7 +59,8 @@ Ext.define('RdMobile.view.main.pnlMain', {
 				items	: [
 					{
 						xtype	: 'image',
-						src		: 'resources/images/logo.png',
+						cls		: 'rd-app-logo',
+						src		: 'resources/images/logo.svg',
 						height	: 32,
 						width	: 32
 					},
@@ -74,25 +75,17 @@ Ext.define('RdMobile.view.main.pnlMain', {
 								xtype	: 'label',
 								itemId	: 'lblMain',
 								html	: 'RADIUSdesk',
-								style	: {
-					   				'color'			: '#005691',
-					   				'letter-spacing': '4px',
-					   				'text-align'	: 'center'
-								}	
+								cls		: 'rd-app-title'
 							},
 		            		{
 								xtype	: 'label',
 								itemId	: 'lblCloud',
-								style	: {
-					   				'letter-spacing': '2px',
-					   				'text-align'	: 'center',
-					   				'padding-top'	: '4px'
-								},
+								cls		: 'rd-app-cloud',
 								tpl		:new Ext.XTemplate(
 									'<tpl if="warn_flag">',
-										'<div class="clr-red" style="font-size:x-small;"><i class="fa fa-exclamation-circle" style="color:orange;"></i>  {cloud_name}  <i class="fa fa-exclamation-circle" style="color:orange;"></i></div>',	
+										'<div class="rd-cloud rd-cloud-warn"><i class="fa fa-exclamation-circle"></i>{cloud_name}</div>',
 									'<tpl else>',
-										'<div class="clr-grey-dark" style="font-size:x-small;"><i class="fa fa-cloud"></i>   {cloud_name}  <i class="fa fa-cloud"></i></div>',		
+										'<div class="rd-cloud"><i class="fa fa-cloud"></i>{cloud_name}</div>',
 									'</tpl>'							
 								),
 								data	: cloud_data
@@ -115,17 +108,20 @@ Ext.define('RdMobile.view.main.pnlMain', {
 		        itemId			: 'tpMain',
 		      	items: [
 		            {
-		            	title	: 'RADIUS',
+		            	title	: 'Radius',
+		            	iconCls	: 'x-fa fa-users',
 		            	xtype	: 'cntMainRadius',
 		            	itemId	: 'mainRadius'              
 		            },
 		            {
-		            	title	: 'NETWORKS',
+		            	title	: 'Networks',
+		            	iconCls	: 'x-fa fa-network-wired',
 		            	xtype	: 'cntMainNetworks',
 		            	itemId	: 'mainNetworks'              
 		            },
 		            {
-		            	title	: 'OTHER',
+		            	title	: 'Other',
+		            	iconCls	: 'x-fa fa-th-large',
 		            	xtype	: 'cntMainOthers',
 		            	itemId	: 'mainOthers'              
 		            }
@@ -139,7 +135,7 @@ Ext.define('RdMobile.view.main.pnlMain', {
        	var menu = Ext.create({
 		 xtype: 'actionsheet',
 		 centered: false,
-		 title: 'MENU',
+		 title: 'Menu',
 			 items: [
 				
 				/*  {
@@ -161,6 +157,12 @@ Ext.define('RdMobile.view.main.pnlMain', {
 					 itemId		: 'btnPassword'
 				 }, 		 
 				{
+					 text		: RdMobile.util.Theme.getLabel(),
+					 iconCls	: 'x-fa fa-adjust',
+					 textAlign  : 'left',
+					 itemId		: 'btnAppearance'
+				 },
+				{
 					 text		: 'Logout',
 					 iconCls	: 'x-fa fa-power-off',
 					 textAlign  : 'left',
@@ -169,7 +171,7 @@ Ext.define('RdMobile.view.main.pnlMain', {
 				 {
 					xtype	: 'label',
 					style	: {
-		   				'border-bottom' : '5px solid #667078'
+		   				'border-bottom' : '1px solid var(--rd-line)'
 					}		
 				 },
 				 cloud

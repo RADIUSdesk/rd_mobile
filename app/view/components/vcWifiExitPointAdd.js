@@ -48,9 +48,9 @@ Ext.define('RdMobile.view.components.vcWifiExitPointAdd', {
 		    			frm.setValues(jsonData.data);		        
 		    		}
 			  	},
-			  	failure: function() {
-					console.log('in failure');
-			  	}
+			  	failure: function(response) {
+				RdMobile.util.Errors.ajaxFailed(response, 'Could not load data');
+			}
 			});
 		} 
     }
